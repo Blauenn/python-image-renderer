@@ -102,14 +102,14 @@ def file_export():
         # Determine if the image is vertical or horizontal
         width, height = image.size
         y_position_increment = 0  # Increase y position based to the main image
-        if height > width:  # Vertical image
+        if height > width: # Vertical image
             new_height = 1960
             new_width = int((new_height / height) * width)
             y_position_increment = 0
         else:  # Horizontal image
             new_width = 2400
             new_height = int((new_width / width) * height)
-            y_position_increment = 200
+            y_position_increment = 100
 
         # Resize the image
         resized_image = image.resize((new_width, new_height))
@@ -134,6 +134,9 @@ def file_export():
             "assets/fonts/Montserrat/Montserrat-Bold.ttf", 56)
         font_bold = ImageFont.FreeTypeFont(
             "assets/fonts/Montserrat/Montserrat-Bold.ttf", 72)
+        
+        font_jp_bold_56 = ImageFont.FreeTypeFont("assets/fonts/Shippori Gothic/ShipporiGothicB2-Bold.ttf", 56)
+        font_th_bold_56 = ImageFont.FreeTypeFont("assets/fonts/IBM Plex Sans Thai Looped/IBMPlexSansThaiLooped-Bold.ttf", 56)
 
         # Draw text on the canvas
         draw = ImageDraw.Draw(canvas)
@@ -208,13 +211,13 @@ def file_export():
         facebook_text = input_facebook.get("1.0", "end-1c")
         if (facebook_text != ""):
             canvas.paste(facebook_logo, (x_offset + new_width +
-                                         60, new_height - 20 + y_position_increment), facebook_logo)
+                                         60, new_height - 20 + y_position_increment - 20), facebook_logo)
             facebook_lines = facebook_text.split("\n")
             if (len(facebook_lines) == 1):
-                draw.text((x_offset + new_width + 60 + 100 + 40, new_height + y_position_increment),
+                draw.text((x_offset + new_width + 60 + 100 + 40, new_height + y_position_increment - 20),
                           facebook_text, fill="black", font=font_bold_56)
             else:
-                draw.text((x_offset + new_width + 60 + 100 + 40, new_height - 40 + y_position_increment),
+                draw.text((x_offset + new_width + 60 + 100 + 40, new_height - 40 + y_position_increment - 20),
                           facebook_text, fill="black", font=font_bold_56)
         # Instagram
         if (input_instagram.get() != ""):
@@ -225,8 +228,8 @@ def file_export():
                           input_instagram.get(), fill="black", font=font_bold_56)
             else:
                 canvas.paste(instagram_logo, (x_offset + new_width +
-                                              60, new_height - 20 + y_position_increment), instagram_logo)
-                draw.text((x_offset + new_width + 60 + 100 + 40, new_height),
+                                              60, new_height - 20 + y_position_increment - 20), instagram_logo)
+                draw.text((x_offset + new_width + 60 + 100 + 40, new_height + y_position_increment - 25),
                           input_instagram.get(), fill="black", font=font_bold_56)
 
         export_file_name = filedialog.asksaveasfilename(
